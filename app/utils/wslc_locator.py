@@ -12,8 +12,8 @@ import shutil
 
 # Well-known install locations for the WSL package (newest layout first).
 _KNOWN_WSL_DIRS = [
-    os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "WSL"),
-    os.path.join(os.environ.get("ProgramW6432", r"C:\Program Files"), "WSL"),
+    os.path.join(os.environ.get("PROGRAMFILES", r"C:\Program Files"), "WSL"),
+    os.path.join(os.environ.get("PROGRAMW6432", r"C:\Program Files"), "WSL"),
 ]
 
 _EXE_NAME = "wslc.exe"

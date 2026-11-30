@@ -22,6 +22,3 @@ ignore = [
     "RUF002",
     "RUF003",  # ambiguous unicode in strings/comments: prose uses – and ×
 ]
-
-[tool.ruff.lint.per-file-ignores]
-"app/utils/wslc_locator.py" = ["PLW0603"]

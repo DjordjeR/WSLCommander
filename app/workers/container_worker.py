@@ -5,6 +5,7 @@ from PyQt6.QtCore import QThread, pyqtSignal
 
 from app.models.container import Container
 from app.utils.logo_resolver import resolve_container_logo
+from app.utils.subprocess_runner import run_capture
 from app.utils.wslc_locator import resolve_wslc_path
 
 
@@ -28,18 +29,14 @@ def _run_wslc(args: list[str], timeout: int = 30) -> tuple[int, str, str]:
     if not wslc:
         return -1, "", "WSL container support (wslc.exe) is not available."
     try:
-        result = subprocess.run(
-            [wslc, *args],
-            capture_output=True,
-            check=False,
-            timeout=timeout,
-            creationflags=subprocess.CREATE_NO_WINDOW,
-        )
+        result = run_capture([wslc, *args], timeout)
         return result.returncode, _decode(result.stdout), _decode(result.stderr)
     except FileNotFoundError:
         return -1, "", "wslc.exe not found."
     except subprocess.TimeoutExpired:
         return -1, "", "Command timed out."
+    except OSError as exc:
+        return -1, "", str(exc)
 
 
 class ListContainersWorker(QThread):
